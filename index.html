@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Literacy in der Berliner Bezirksverwaltung — Use-Case 08 · Julia Wirl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ECE8ED;
+      --surface: #F5F2F4;
+      --surface-pure: #FFFFFF;
+      --text-primary: #1A1820;
+      --text-secondary: #524E5A;
+      --text-tertiary: #6F6975;
+      --accent: #3D2438;
+      --accent-mid: #6B4567;
+      --accent-subtle: rgba(61, 36, 56, 0.08);
+      --accent-bg: #DDD2DD;
+      --divider: #CFC8D0;
+      --divider-light: #DED7DE;
+
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --content-max: 720px;
+      --margin-max: 260px;
+      --page-max: 1140px;
+      --gap-grid: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ───────── MASTHEAD ───────── */
+    .masthead {
+      border-bottom: 1px solid var(--divider);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      background: rgba(236, 232, 237, 0.92);
+    }
+    .masthead-inner {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+    .masthead-mark {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .masthead-meta {
+      text-align: right;
+    }
+
+    /* ───────── PAGE LAYOUT ───────── */
+    .page {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 0 32px 96px;
+    }
+
+    /* ───────── TITLE BLOCK ───────── */
+    .title-block {
+      padding: 96px 0 64px;
+      border-bottom: 1px solid var(--divider);
+      max-width: 880px;
+    }
+    .title-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .title-eyebrow::after {
+      content: '';
+      flex: 0 1 60px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.5;
+    }
+    h1.title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+    }
+    .subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      line-height: 1.45;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin-bottom: 48px;
+    }
+    .meta-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--divider-light);
+    }
+    .meta-list > div { display: flex; flex-direction: column; gap: 4px; }
+    .meta-list dt {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      font-weight: 600;
+    }
+    .meta-list dd {
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ───────── CHAPTER GRID ───────── */
+    .chapter {
+      display: grid;
+      grid-template-columns: minmax(0, var(--content-max)) var(--margin-max);
+      gap: var(--gap-grid);
+      padding: 72px 0;
+      border-bottom: 1px solid var(--divider-light);
+      align-items: start;
+    }
+    .chapter:last-of-type { border-bottom: none; }
+
+    .chapter-head {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .chapter-number {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    h2.chapter-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .lead {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.35rem;
+      line-height: 1.4;
+      color: var(--accent);
+      margin-bottom: 28px;
+      font-weight: 400;
+    }
+
+    p.body {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+    p.body + p.body { margin-top: -4px; }
+
+    /* Drop cap: signature element */
+    .dropcap {
+      font-family: var(--font-display);
+      font-weight: 500;
+      float: left;
+      font-size: 4.6rem;
+      line-height: 0.85;
+      padding: 8px 12px 0 0;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .body strong { font-weight: 600; color: var(--text-primary); }
+    .body em { font-style: italic; }
+
+    /* ───────── MARGIN NOTES ───────── */
+    .margin {
+      position: sticky;
+      top: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .margin-note {
+      padding-left: 16px;
+      border-left: 2px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .margin-note-label {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .margin-note p { font-family: var(--font-display); font-style: italic; }
+    .margin-note p + p { margin-top: 8px; }
+    .margin-note cite {
+      font-family: var(--font-body);
+      font-style: normal;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      display: block;
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ───────── ROADMAP STRIP ───────── */
+    .roadmap {
+      margin: 32px 0;
+      background: var(--surface);
+      border: 1px solid var(--divider-light);
+      padding: 28px 24px;
+    }
+    .roadmap-title {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      position: relative;
+    }
+    .roadmap-phase {
+      padding: 14px 12px;
+      background: var(--surface-pure);
+      border-top: 2px solid var(--accent);
+      position: relative;
+    }
+    .roadmap-phase .phase-month {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-mid);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .roadmap-phase .phase-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .crossref {
+      margin: 28px 0;
+      padding: 18px 22px;
+      background: var(--accent-subtle);
+      border-left: 3px solid var(--accent);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .crossref::before {
+      content: '↪  ';
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* ───────── LEVEL TABS ───────── */
+    .levels {
+      margin: 24px 0 8px;
+    }
+    .levels-tablist {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 32px;
+    }
+    .levels-tab {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 16px 12px;
+      text-align: left;
+      font-family: var(--font-body);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .levels-tab .tab-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .levels-tab .tab-name {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 17px;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    .levels-tab:hover .tab-name { color: var(--accent); }
+    .levels-tab[aria-selected="true"] {
+      border-bottom-color: var(--accent);
+    }
+    .levels-tab[aria-selected="true"] .tab-num,
+    .levels-tab[aria-selected="true"] .tab-name {
+      color: var(--accent);
+    }
+    .levels-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .level-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .level-panel[aria-hidden="false"] { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 36px;
+      padding: 8px 0 16px;
+    }
+    .level-grid > .full { grid-column: 1 / -1; }
+
+    .level-field { display: flex; flex-direction: column; gap: 8px; }
+    .level-field-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .level-field-value {
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+    .level-field ul {
+      list-style: none;
+      padding: 0;
+    }
+    .level-field li {
+      font-family: var(--font-display);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      padding-left: 18px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .level-field li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .level-headline {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 22px;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+    .level-audience {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .method-mix {
+      margin-top: 36px;
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--divider-light);
+    }
+    .method-mix-title {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .method-mix-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+    .method-mix-list span {
+      display: inline-flex;
+      align-items: center;
+    }
+    .method-mix-list span:not(:last-child)::after {
+      content: '·';
+      color: var(--accent);
+      margin-left: 14px;
+      font-weight: 600;
+    }
+
+    /* ───────── STAKEHOLDER CARDS ───────── */
+    .stakeholders {
+      margin: 16px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .stakeholder-card {
+      background: var(--surface-pure);
+      border: 1px solid var(--divider-light);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .stakeholder-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent);
+    }
+    .stakeholder-role {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .stakeholder-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+    .stakeholder-anchor {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      background: var(--accent-subtle);
+      border-left: 2px solid var(--accent);
+      line-height: 1.45;
+    }
+    .stakeholder-section { display: flex; flex-direction: column; gap: 4px; }
+    .stakeholder-section-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      font-weight: 600;
+    }
+    .stakeholder-section-body {
+      font-family: var(--font-display);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+    .stakeholder-pitfall {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--divider-light);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+    .stakeholder-pitfall::before {
+      content: 'Wenn übersehen ';
+      font-style: normal;
+      font-weight: 600;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cross-stakeholders {
+      margin-top: 32px;
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--divider-light);
+    }
+    .cross-stakeholders-title {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .cross-stakeholders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px 24px;
+    }
+    .cross-stake {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cross-stake-name {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .cross-stake-role {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ───────── RISK / METRICS TWO-COL ───────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin: 16px 0;
+    }
+    .two-col-block h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 18px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--divider);
+      color: var(--text-primary);
+    }
+    .two-col-block ul {
+      list-style: none;
+      padding: 0;
+    }
+    .two-col-block li {
+      font-family: var(--font-display);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      padding: 10px 0 10px 22px;
+      border-bottom: 1px solid var(--divider-light);
+      position: relative;
+    }
+    .two-col-block li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 8px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .two-col-block li:last-child { border-bottom: none; }
+
+    /* ───────── REFLECTION ───────── */
+    .reflection {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 56px 48px;
+      margin: 48px 0 0;
+      grid-column: 1 / -1;
+    }
+    .reflection h2 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 32px;
+      max-width: 700px;
+      color: var(--bg);
+    }
+    .reflection-points {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px 48px;
+    }
+    .reflection-point {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .reflection-point-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--accent-bg);
+      letter-spacing: 0.05em;
+    }
+    .reflection-point-text {
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--bg);
+    }
+
+    /* ───────── FOOTER ───────── */
+    .colophon {
+      max-width: var(--page-max);
+      margin: 0 auto;
+      padding: 32px 32px 48px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-family: var(--font-display);
+      font-style: italic;
+    }
+
+    /* ───────── RESPONSIVE ───────── */
+    @media (max-width: 900px) {
+      .chapter {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 56px 0;
+      }
+      .margin {
+        position: static;
+        padding: 16px;
+        background: var(--surface);
+        border: 1px solid var(--divider-light);
+      }
+      .level-grid { grid-template-columns: 1fr; gap: 18px; }
+      .stakeholders { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .reflection-points { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: 1fr 1fr; }
+      .reflection { padding: 40px 24px; }
+    }
+    @media (max-width: 560px) {
+      .page { padding: 0 20px 64px; }
+      .title-block { padding: 64px 0 40px; }
+      .levels-tablist { grid-template-columns: 1fr 1fr; }
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .masthead-inner { padding: 12px 20px; font-size: 10px; }
+      .colophon { flex-direction: column; padding: 24px 20px 32px; }
+    }
+
+    /* ───────── ACCESSIBILITY ───────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div><span class="masthead-mark">●</span>&nbsp;&nbsp;Use-Case 08 · Julia Wirl</div>
+    <div class="masthead-meta">AI Literacy · Berliner Bezirksverwaltung</div>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ───────── TITLE ───────── -->
+  <section class="title-block">
+    <div class="title-eyebrow">Fallbeispiel · Kommunalverwaltung</div>
+    <h1 class="title">KI-Kompetenz in der Berliner Bezirksverwaltung</h1>
+    <p class="subtitle">Aufbau eines gestuften AI-Literacy-Programms — eines Berliner Bezirksamts mit rund 2.300 Beschäftigten zwischen Compliance-Pflicht und echter Befähigung.</p>
+    <dl class="meta-list">
+      <div><dt>Setting</dt><dd>Berliner Bezirksamt, ca. 2.300 Beschäftigte</dd></div>
+      <div><dt>Mandat</dt><dd>Konzeption AI-Literacy-Programm</dd></div>
+      <div><dt>Zeithorizont</dt><dd>18 Monate</dd></div>
+      <div><dt>Beratungsverständnis</dt><dd>Inhouse-Logik öffentlicher Sektor</dd></div>
+    </dl>
+  </section>
+
+  <!-- ───────── I. AUSGANGSLAGE ───────── -->
+  <article class="chapter">
+    <div class="chapter-content">
+      <div class="chapter-head">
+        <div class="chapter-number">I</div>
+        <h2 class="chapter-title">Ausgangslage</h2>
+      </div>
+      <p class="lead">Kein Greenfield-Szenario.</p>
+      <p class="body"><span class="dropcap">D</span>er Auftakt für AI Literacy in der Bezirksverwaltung findet nicht in einem regulatorischen Vakuum statt, sondern in einer Verwaltung, in der KI bereits — meist unkontrolliert — angekommen ist. Beschäftigte verwenden generative KI auf Privatgeräten für dienstliche Fragen: für Formulierungen in Bescheiden, für Übersetzungen, für die Bearbeitung von Bürgeranfragen. Parallel existiert eine zweite Realität: Kolleg:innen, die KI nicht nutzen — aus Unsicherheit, aus Skepsis, aus mangelnder technischer Anbindung. Eine dritte Realität: Fachverfahren mit KI-Modulen, deren KI-Charakter intern kaum reflektiert wird.</p>
+      <p class="body">Diese heterogene Ausgangslage bedeutet operativ: Die rechtssichere und qualitätsgesicherte Nutzung von KI ist gegenwärtig nicht gewährleistet — weder dort, wo KI faktisch genutzt wird, noch dort, wo sie es nicht wird. Beide Zustände sind aus Personalentwicklungs- und Compliance-Perspektive instabil.</p>
+      <p class="body">Der Auftrag des Bezirksamts setzt hier an: Die Verpflichtung aus Artikel 4 des EU AI Act zur Befähigung der Beschäftigten in <em>AI Literacy</em> wird nicht als isolierte Pflichtschulung verstanden, sondern als Anlass, ein gestuftes, dauerhaft tragfähiges Befähigungsprogramm aufzubauen — eingebettet in die laufende Verwaltungsmodernisierung und anschlussfähig an die Berliner KI-Strategie.</p>
+    </div>
+    <aside class="margin">
+      <div class="margin-note">
+        <span class="margin-note-label">Begriff</span>
+        <p>Schatten-KI bezeichnet die dienstliche Nutzung von KI-Werkzeugen außerhalb der freigegebenen IT-Infrastruktur — häufig über private Endgeräte und ohne Kenntnis der Behördenleitung.</p>
+      </div>
+      <div class="margin-note">
+        <span class="margin-note-label">Rechtsanker</span>
+        <p>Art. 4 EU AI Act verpflichtet Anbieter und Betreiber von KI-Systemen seit Februar 2025 dazu, ein ausreichendes Maß an KI-Kompetenz ihres Personals sicherzustellen.</p>
+        <cite>VO (EU) 2024/1689</cite>
+      </div>
+    </aside>
+  </article>
+
+  <!-- ───────── II. EINORDNUNG ───────── -->
+  <article class="chapter">
+    <div class="chapter-content">
+      <div class="chapter-head">
+        <div class="chapter-number">II</div>
+        <h2 class="chapter-title">Einordnung</h2>
+      </div>
+      <p class="lead">Drei Anker bestimmen den Rahmen.</p>
+      <p class="body"><span class="dropcap">D</span>er <strong>rechtliche Anker</strong> liegt in der Trias aus EU AI Act, DSGVO und Personalvertretungsgesetz Berlin: Beschäftigte sind in KI-Kompetenz zu befähigen, der Schutz personenbezogener Daten ist gerade in einem Bezirksamt mit Sozial-, Gesundheits- und Jugendamtsbezug besonders sensibel, und Schulungsmaßnahmen sowie technische Einrichtungen zur Verhaltens- und Leistungskontrolle unterliegen der Mitbestimmung.</p>
+      <p class="body">Der <strong>strategische Anker</strong> ergibt sich aus der Berliner Strategie Künstliche Intelligenz und der Arbeit der Berliner Chief Digital Officer (CDO Berlin): KI in der Verwaltung soll bewusst und gestaltend eingesetzt werden, nicht nur reaktiv. Ein Bezirksamt, das hier einen eigenen, methodisch fundierten Beitrag leistet, gewinnt Verhandlungsposition gegenüber zentralen Stellen.</p>
+      <p class="body">Der <strong>operative Anker</strong> ist die bereits beschriebene Realität: Schatten-Nutzung, Heterogenität, unklare Verantwortungslinien. Ein AI-Literacy-Programm, das nur normativ ansetzt, ohne diese Wirklichkeit ernst zu nehmen, verfehlt sein Ziel.</p>
+    </div>
+    <aside class="margin">
+      <div class="margin-note">
+        <span class="margin-note-label">Mitbestimmung</span>
+        <p>§ 85 LPVG Berlin sieht für die Einführung technischer Einrichtungen zur Verhaltens- und Leistungskontrolle sowie für Schulungsmaßnahmen ein qualifiziertes Mitbestimmungsrecht des Personalrats vor.</p>
+      </div>
+      <div class="margin-note">
+        <span class="margin-note-label">Strategischer Kontext</span>
+        <p>Die Berliner Senatskanzlei koordiniert über die CDO Berlin die Digitalisierungs- und KI-Vorhaben des Landes; das ITDZ Berlin ist zentraler IT-Dienstleister der Berliner Verwaltung.</p>
+      </div>
+    </aside>
+  </article>
+
+  <!-- ───────── III. PROJEKTARCHITEKTUR ───────── -->
+  <article class="chapter">
+    <div class="chapter-content">
+      <div class="chapter-head">
+        <div class="chapter-number">III</div>
+        <h2 class="chapter-title">Projektarchitektur</h2>
+      </div>
+      <p class="lead">Vier Phasen über achtzehn Monate.</p>
+      <p class="body">Das Programm gliedert sich in vier aufeinanderfolgende Phasen. Die Darstellung bleibt hier bewusst knapp; die methodische Vertiefung erfolgt in den beiden nachfolgenden Kapiteln zum Kompetenzmodell und zur Stakeholder-Choreografie.</p>
+
+      <div class="roadmap">
+        <div class="roadmap-title">Phasenplan</div>
+        <div class="roadmap-grid">
+          <div class="roadmap-phase">
+            <div class="phase-month">Monat 1–3</div>
+            <div class="phase-name">Analyse &amp; Lagebild</div>
+          </div>
+          <div class="roadmap-phase">
+            <div class="phase-month">Monat 3–6</div>
+            <div class="phase-name">Konzeption Lernarchitektur</div>
+          </div>
+          <div class="roadmap-phase">
+            <div class="phase-month">Monat 6–10</div>
+            <div class="phase-name">Pilot &amp; Iteration</div>
+          </div>
+          <div class="roadmap-phase">
+            <div class="phase-month">Monat 10–18</div>
+            <div class="phase-name">Roll-out &amp; Verstetigung</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crossref">Die ausführliche phasenorientierte Darstellung einer Verwaltungs-Transformation findet sich in Use-Case 01 dieses Portfolios — zur KI-gestützten HR-Softwareeinführung. Dieser Case fokussiert bewusst auf zwei vertiefte Aspekte: das gestufte Kompetenzmodell und die Stakeholder-Choreografie.</div>
+    </div>
+    <aside class="margin">
+      <div class="margin-note">
+        <span class="margin-note-label">Hinweis</span>
+        <p>Die Phasen sind nicht streng sequenziell zu lesen — Stakeholder-Arbeit beginnt mit Monat 1 und endet nicht mit der Konzeption.</p>
+      </div>
+    </aside>
+  </article>
+
+  <!-- ───────── IV. KOMPETENZMODELL (DEEP DIVE) ───────── -->
+  <article class="chapter">
+    <div class="chapter-content">
+      <div class="chapter-head">
+        <div class="chapter-number">IV</div>
+        <h2 class="chapter-title">Gestuftes Kompetenzmodell</h2>
+      </div>
+      <p class="lead">Nicht alle brauchen alles.</p>
+      <p class="body"><span class="dropcap">D</span>as Kompetenzmodell unterscheidet vier Lernlevel, die sich an Rolle und Verantwortung im Bezirksamt orientieren — nicht an Hierarchiestufen, sondern an der jeweiligen Schnittstelle zu KI-gestützten Prozessen. Die Lerninhalte, Formate und Aufwände sind pro Level differenziert. Ein Sachbearbeiter im Bürgeramt benötigt anderes Wissen als eine Amtsleitung; ein Multiplikator in der IT-Stelle braucht eine andere Tiefe als die Mitarbeitende in der Wirtschaftsförderung.</p>
+
+      <div class="levels">
+        <div class="levels-tablist" role="tablist" aria-label="Kompetenzlevel">
+          <button class="levels-tab" role="tab" aria-selected="true" aria-controls="lvl-1" id="tab-1">
+            <span class="tab-num">Level I</span>
+            <span class="tab-name">Awareness</span>
+          </button>
+          <button class="levels-tab" role="tab" aria-selected="false" aria-controls="lvl-2" id="tab-2">
+            <span class="tab-num">Level II</span>
+            <span class="tab-name">Anwendung</span>
+          </button>
+          <button class="levels-tab" role="tab" aria-selected="false" aria-controls="lvl-3" id="tab-3">
+            <span class="tab-num">Level III</span>
+            <span class="tab-name">Vertiefung</span>
+          </button>
+          <button class="levels-tab" role="tab" aria-selected="false" aria-controls="lvl-4" id="tab-4">
+            <span class="tab-num">Level IV</span>
+            <span class="tab-name">Führung</span>
+          </button>
+        </div>
+
+        <!-- Level 1 -->
+        <div class="level-panel" id="lvl-1" role="tabpanel" aria-labelledby="tab-1" aria-hidden="false">
+          <div class="level-headline">Grundverständnis und Rechtsrahmen für alle Beschäftigten</div>
+          <div class="level-audience">Zielgruppe: ca. 2.300 Beschäftigte — gesamte Belegschaft</div>
+          <div class="level-grid">
+            <div class="level-field">
+              <span class="level-field-label">Lernziele</span>
+              <ul>
+                <li>Was ist KI, was ist sie nicht</li>
+                <li>Rechtsrahmen kennen: EU AI Act, DSGVO, LPVG Berlin</li>
+                <li>Vorhandene KI im Arbeitsalltag erkennen</li>
+                <li>Schatten-Nutzung sichtbar machen, ohne zu kriminalisieren</li>
+                <li>Grenzen kennen: welche Daten gehören nie in ein KI-Tool</li>
+              </ul>
+            </div>
+            <div class="level-field">
+              <span class="level-field-label">Format</span>
+              <ul>
+                <li>2,5h asynchrones E-Learning</li>
+                <li>90min Präsenz-Reflexion im Team</li>
+                <li>Verpflichtend, mit Teilnahmebestätigung</li>
+              </ul>
+            </div>
+            <div class="level-field full">
+              <span class="level-field-label">Didaktischer Schwerpunkt</span>
+              <div class="level-field-value">Realitätsanker statt Theorieabhandlung. Im Team-Format wird Schatten-Nutzung ausdrücklich adressiert: nicht als Verstoß, sondern als nachvollzogene Lösungssuche. Daraus wird der Weg zur sicheren, dienstlich abgesicherten Nutzung sichtbar gemacht.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 2 -->
+        <div class="level-panel" id="lvl-2" role="tabpanel" aria-labelledby="tab-2" aria-hidden="true">
+          <div class="level-headline">Sichere Anwendung freigegebener KI-Werkzeuge</div>
+          <div class="level-audience">Zielgruppe: ca. 600 Beschäftigte mit konkretem KI-Bezug</div>
+          <div class="level-grid">
+            <div class="level-field">
+              <span class="level-field-label">Lernziele</span>
+              <ul>
+                <li>Eigenständige Nutzung freigegebener Werkzeuge</li>
+                <li>Prompt-Grundlagen für Verwaltungskontext</li>
+                <li>Qualitätsprüfung von KI-Outputs</li>
+                <li>Sensibilität für Bias, Halluzinationen, fehlerhafte Verallgemeinerungen</li>
+                <li>Konkretes Verfahren zum Umgang mit Schatten-Nutzung im eigenen Team</li>
+              </ul>
+            </div>
+            <div class="level-field">
+              <span class="level-field-label">Format</span>
+              <ul>
+                <li>Halbtägiger Workshop in Präsenz</li>
+                <li>4-wöchige Sandbox-Phase mit Peer-Begleitung</li>
+                <li>Verpflichtend für definierte Funktionen</li>
+              </ul>
+            </div>
+            <div class="level-field full">
+              <span class="level-field-label">Didaktischer Schwerpunkt</span>
+              <div class="level-field-value">Lernen am realen Fall, nicht am Tutorial. Die Sandbox-Phase nutzt anonymisierte, aber realistische Verwaltungsaufgaben — Bescheidentwürfe, Vermerke, Übersetzungen — und macht den Wechsel von privater Schatten-Nutzung zur dienstlich abgesicherten Nutzung praktisch erfahrbar.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 3 -->
+        <div class="level-panel" id="lvl-3" role="tabpanel" aria-labelledby="tab-3" aria-hidden="true">
+          <div class="level-headline">Multiplikator:innen und Use-Case-Architekt:innen</div>
+          <div class="level-audience">Zielgruppe: ca. 80 IT-affine Sachbearbeitende und Stabsstellen</div>
+          <div class="level-grid">
+            <div class="level-field">
+              <span class="level-field-label">Lernziele</span>
+              <ul>
+                <li>Eigenständige Identifikation sinnvoller Use-Cases</li>
+                <li>KI-gestützte Prozessanalyse</li>
+                <li>Mitwirkung an internen Piloten</li>
+                <li>Train-the-Trainer-Kompetenz</li>
+                <li>Schnittstelle zu Datenschutz und IT</li>
+              </ul>
+            </div>
+            <div class="level-field">
+              <span class="level-field-label">Format</span>
+              <ul>
+                <li>5-tägiges modulares Programm</li>
+                <li>Begleitende Community of Practice</li>
+                <li>Mentoring durch externe Fachstelle</li>
+              </ul>
+            </div>
+            <div class="level-field full">
+              <span class="level-field-label">Didaktischer Schwerpunkt</span>
+              <div class="level-field-value">Aufbau einer tragfähigen Multiplikator:innen-Ebene, die das Programm nach Projektende selbstständig trägt — der eigentliche Hebel für Verstetigung. Diese Gruppe wird zur internen Anlaufstelle, bevor externe Beratung erneut gebraucht wird.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level 4 -->
+        <div class="level-panel" id="lvl-4" role="tabpanel" aria-labelledby="tab-4" aria-hidden="true">
+          <div class="level-headline">Strategische Steuerung und Führung in der Transformation</div>
+          <div class="level-audience">Zielgruppe: ca. 120 Amts- und Sachgebietsleitungen</div>
+          <div class="level-grid">
+            <div class="level-field">
+              <span class="level-field-label">Lernziele</span>
+              <ul>
+                <li>Strategische Bewertung von KI-Vorhaben</li>
+                <li>Führung in Transformation: Ängste, Widerstände, Lernkultur</li>
+                <li>Vergaberechtliche Aspekte bei KI-Beschaffung</li>
+                <li>Verantwortungs- und Haftungsfragen</li>
+                <li>Vorbildwirkung in der eigenen Nutzung</li>
+              </ul>
+            </div>
+            <div class="level-field">
+              <span class="level-field-label">Format</span>
+              <ul>
+                <li>3-Tage-Klausur zu Beginn</li>
+                <li>Monatliche Reflexionsrunden über 12 Monate</li>
+                <li>Sequenziell vor dem Belegschafts-Rollout</li>
+              </ul>
+            </div>
+            <div class="level-field full">
+              <span class="level-field-label">Didaktischer Schwerpunkt</span>
+              <div class="level-field-value">Führung kommt zuerst — wer die Veränderung steuern soll, muss sie verstanden haben, bevor sie an die Belegschaft adressiert wird. Die monatlichen Reflexionsformate verhindern, dass das Thema nach der Klausur wieder versandet.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-mix">
+        <div class="method-mix-title">Methodischer Mix über alle Level</div>
+        <div class="method-mix-list">
+          <span>Asynchrones E-Learning</span>
+          <span>Synchrone Workshops</span>
+          <span>Sandbox-Phasen</span>
+          <span>Peer Learning</span>
+          <span>Reflexionsformate</span>
+          <span>Communities of Practice</span>
+        </div>
+      </div>
+    </div>
+    <aside class="margin">
+      <div class="margin-note">
+        <span class="margin-note-label">Anmerkung</span>
+        <p>Die Aufteilung in Level orientiert sich an der Schnittstellen-Logik zur KI-Nutzung, nicht an formalen Hierarchien. Eine Sachbearbeiterin in der IT kann Level III brauchen, eine Sachgebietsleitung in der Bauverwaltung möglicherweise nur Level I+IV.</p>
+      </div>
+      <div class="margin-note">
+        <span class="margin-note-label">Empirie</span>
+        <p>Die Sandbox-Phase auf Level II ist das Herzstück: Hier wird Schatten-Nutzung in legale, qualitätsgesicherte Nutzung überführt, ohne die zugrundeliegende Lösungssuche zu entwerten.</p>
+      </div>
+    </aside>
+  </article>
+
+  <!-- ───────── V. STAKEHOLDER (DEEP DIVE) ───────── -->
+  <article class="chapter">
+    <div class="chapter-content">
+      <div class="chapter-head">
+        <div class="chapter-number">V</div>
+        <h2 class="chapter-title">Stakeholder-Choreografie</h2>
+      </div>
+      <p class="lead">Mitbestimmung ist kein Hindernis. Sie ist Qualitätsanker.</p>
+      <p class="body"><span class="dropcap">D</span>rei Schlüssel-Stakeholder bestimmen, ob ein AI-Literacy-Programm in einem Berliner Bezirksamt tragfähig wird — oder ob es bereits in der Konzeptionsphase blockiert. Externe Beratungen unterschätzen diese Konstellation regelmäßig, weil sie auf die fachlich-didaktische Dimension fokussieren und die mitbestimmungs- und datenschutzrechtliche Architektur als nachgelagerten Klärungsbedarf behandeln. Genau umgekehrt funktioniert die Logik öffentlicher Verwaltung.</p>
+
+      <div class="stakeholders">
+        <div class="stakeholder-card">
+          <div class="stakeholder-role">Mitbestimmung</div>
+          <div class="stakeholder-name">Personalrat</div>
+          <div class="stakeholder-anchor">§ 85 LPVG Berlin — Mitbestimmungsrecht bei technischen Einrichtungen zur Verhaltens- und Leistungskontrolle sowie bei Schulungsmaßnahmen.</div>
+          <div class="stakeholder-section">
+            <div class="stakeholder-section-label">Einbindungsstrategie</div>
+            <div class="stakeholder-section-body">Co-Konzeptionspartner ab Tag 1, nicht nachgelagerter Genehmiger. Monatlicher Steuerkreis mit Amtsleitung, Datenschutz, IT, Projektleitung. Frühe Klärung der Mitbestimmungstatbestände.</div>
+          </div>
+          <div class="stakeholder-pitfall">Nachträgliche Einbindung führt regelmäßig zu Blockaden, die das gesamte Programm verzögern oder kippen können.</div>
+        </div>
+
+        <div class="stakeholder-card">
+          <div class="stakeholder-role">Datenschutz</div>
+          <div class="stakeholder-name">Behördliche Datenschutzbeauftragte</div>
+          <div class="stakeholder-anchor">Art. 38 DSGVO — frühzeitige Einbindung verpflichtend; DSFA bei hohem Risiko, Schnittstelle zur Berliner Beauftragten für Datenschutz und Informationsfreiheit.</div>
+          <div class="stakeholder-section">
+            <div class="stakeholder-section-label">Einbindungsstrategie</div>
+            <div class="stakeholder-section-body">Gatekeeper und Befähiger:in zugleich — eigene KI-Kompetenz-Entwicklung notwendig, sonst Flaschenhals. Co-Entwicklung der KI-Nutzungsleitlinie und DSFA-Vorlagen für typische Verwaltungs-Use-Cases.</div>
+          </div>
+          <div class="stakeholder-pitfall">Ohne eigene KI-Kompetenz wird der Datenschutz zum reaktiven Bremser — mit Kompetenz zur strukturierten Qualitätssicherung.</div>
+        </div>
+
+        <div class="stakeholder-card">
+          <div class="stakeholder-role">Führung</div>
+          <div class="stakeholder-name">Amts- und Sachgebietsleitungen</div>
+          <div class="stakeholder-anchor">Trägerinnen der Verstetigung — ohne Buy-In versandet das Programm nach Projektende, mit Buy-In wird es Teil der Führungskultur.</div>
+          <div class="stakeholder-section">
+            <div class="stakeholder-section-label">Einbindungsstrategie</div>
+            <div class="stakeholder-section-body">Eigenes Lernformat sequenziell vor dem Belegschafts-Rollout. Klausurformat mit anschließenden monatlichen Reflexionsrunden; Reflexion der eigenen KI-Unsicherheit als Lernanlass, nicht als Schwäche.</div>
+          </div>
+          <div class="stakeholder-pitfall">Wer Führungskräfte zeitgleich mit der Belegschaft schult, verliert die Vorbildfunktion und die strategische Steuerungsebene.</div>
+        </div>
+      </div>
+
+      <div class="cross-stakeholders">
+        <div class="cross-stakeholders-title">Querschnitts-Stakeholder</div>
+        <div class="cross-stakeholders-grid">
+          <div class="cross-stake">
+            <div class="cross-stake-name">IT-Stelle des Bezirksamts</div>
+            <div class="cross-stake-role">Technische Infrastruktur, Tool-Bereitstellung, Schnittstelle zu Fachverfahren</div>
+          </div>
+          <div class="cross-stake">
+            <div class="cross-stake-name">ITDZ Berlin</div>
+            <div class="cross-stake-role">Zentraler IT-Dienstleister der Berliner Verwaltung, freigegebene KI-Werkzeuge</div>
+          </div>
+          <div class="cross-stake">
+            <div class="cross-stake-name">CDO Berlin · Senatskanzlei</div>
+            <div class="cross-stake-role">Strategische Einordnung in die Berliner KI-Strategie, Skalierungsperspektive</div>
+          </div>
+          <div class="cross-stake">
+            <div class="cross-stake-name">Bezirksverordnetenversammlung</div>
+            <div class="cross-stake-role">Politische Ebene, Transparenz, demokratische Rückbindung</div>
+          </div>
+          <div class="cross-stake">
+            <div class="cross-stake-name">Beschäftigte</div>
+            <div class="cross-stake-role">Erfahrungs-Expert:innen — Mitgestaltende, nicht nur Adressat:innen</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="margin">
+      <div class="margin-note">
+        <span class="margin-note-label">Choreografie</span>
+        <p>Die zeitliche Sequenz der Einbindung ist entscheidend: Personalrat &amp; Datenschutz vor Konzeption, Führung vor Rollout, Belegschaft vor Verstetigung — wer die Reihenfolge ändert, riskiert das Programm.</p>
+      </div>
+      <div class="margin-note">
+        <span class="margin-note-label">Berliner Spezifikum</span>
+        <p>Die zweistufige Verwaltungsstruktur Berlins erzeugt eine besondere Stakeholder-Lage: Bezirksamt und Senatsebene sind nicht hierarchisch verschränkt, sondern eigenständig — Koordination statt Anweisung ist die Beziehungsform.</p>
+      </div>
+    </aside>
+  </article>
+
+  <!-- ───────── VI. RISIKEN & ERFOLGSMESSUNG ───────── -->
+  <article class="chapter">
+    <div class="chapter-content">
+      <div class="chapter-head">
+        <div class="chapter-number">VI</div>
+        <h2 class="chapter-title">Risiken &amp; Erfolgsmessung</h2>
+      </div>
+      <p class="lead">Verhaltensänderung schlägt Teilnahmequote.</p>
+      <p class="body">Klassische Schulungsprogramme messen sich an Teilnahmequoten, Zufriedenheitswerten und bestandenen Tests. Für AI Literacy in der Verwaltung sind das die falschen Indikatoren — sie sagen wenig darüber aus, ob sich das tatsächliche Verhalten im Arbeitsalltag verändert hat. Stattdessen orientiert sich die Erfolgsmessung an beobachtbaren Verhaltensindikatoren.</p>
+      <div class="two-col">
+        <div class="two-col-block">
+          <h3>Zentrale Risiken</h3>
+          <ul>
+            <li>Schulungs-Fatigue durch Pflichtcharakter und schlechtes didaktisches Design</li>
+            <li>Persistenz der Schatten-Nutzung trotz Programm — wenn dienstliche Alternative nicht überzeugt</li>
+            <li>Personalrats-Konflikt bei zu später Einbindung</li>
+            <li>Tool-Hype statt Reflexion — KI als Selbstzweck statt als Mittel</li>
+            <li>Datenschutz-Flaschenhals durch überlastete BDSB ohne KI-Kompetenz</li>
+            <li>Verstetigung scheitert — Programm verpufft nach Pilotphase</li>
+          </ul>
+        </div>
+        <div class="two-col-block">
+          <h3>Verhaltens-Indikatoren</h3>
+          <ul>
+            <li>Reduktion der Schatten-Nutzung (anonymisierte Selbstauskunft)</li>
+            <li>Anzahl gemeldeter und geklärter Use-Cases je Quartal</li>
+            <li>Qualität der Output-Reflexion (Stichproben)</li>
+            <li>Aktivität der Communities of Practice</li>
+            <li>KI-Selbstwirksamkeit (Mitarbeitenden-Befragung im Vergleich)</li>
+            <li>Anzahl initiierter Use-Cases durch Multiplikator:innen-Ebene</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <aside class="margin">
+      <div class="margin-note">
+        <span class="margin-note-label">Hinweis</span>
+        <p>Schatten-Nutzung lässt sich nicht direkt messen — sie lässt sich indirekt erschließen über anonyme Selbstauskunft und über die Substitutionsdynamik: Wo dienstliche Alternativen genutzt werden, sinkt die private Nutzung.</p>
+      </div>
+    </aside>
+  </article>
+
+  <!-- ───────── VII. REFLEXION ───────── -->
+  <section class="reflection">
+    <h2>Was dieser Case zeigt.</h2>
+    <div class="reflection-points">
+      <div class="reflection-point">
+        <span class="reflection-point-num">i.</span>
+        <span class="reflection-point-text">AI Literacy ist eine Aufgabe der Personalentwicklung, nicht der IT — sie verlangt didaktische Tiefe, keine Tool-Demos.</span>
+      </div>
+      <div class="reflection-point">
+        <span class="reflection-point-num">ii.</span>
+        <span class="reflection-point-text">Verwaltungs-Spezifika wie Mitbestimmung und Datenschutz sind kein Hindernis, sondern Qualitätsanker — wenn man sie als Beratung früh ernst nimmt.</span>
+      </div>
+      <div class="reflection-point">
+        <span class="reflection-point-num">iii.</span>
+        <span class="reflection-point-text">Schatten-Nutzung ernst nehmen statt moralisieren: Sie ist Symptom einer ungelösten Bedarfslage, nicht primär ein Compliance-Problem.</span>
+      </div>
+      <div class="reflection-point">
+        <span class="reflection-point-num">iv.</span>
+        <span class="reflection-point-text">Beratung im öffentlichen Sektor heißt mit der Verwaltung zu denken, nicht über sie hinweg — methodisch fundiert, nüchtern, anschlussfähig.</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <div>Fallbeispiel zu Demonstrationszwecken. Keine konkrete Behörde.</div>
+  <div>Use-Case 08 · Portfolio Julia Wirl</div>
+</footer>
+
+<script>
+  // Tab logic for level switcher
+  const tabs = document.querySelectorAll('.levels-tab');
+  const panels = document.querySelectorAll('.level-panel');
+
+  function activateTab(targetId) {
+    tabs.forEach(t => {
+      const isMatch = t.getAttribute('aria-controls') === targetId;
+      t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+    panels.forEach(p => {
+      const isMatch = p.id === targetId;
+      p.setAttribute('aria-hidden', isMatch ? 'false' : 'true');
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      activateTab(tab.getAttribute('aria-controls'));
+    });
+    tab.addEventListener('keydown', (e) => {
+      const currentIndex = Array.from(tabs).indexOf(tab);
+      let newIndex = null;
+      if (e.key === 'ArrowRight') newIndex = (currentIndex + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') newIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      if (newIndex !== null) {
+        e.preventDefault();
+        tabs[newIndex].focus();
+        activateTab(tabs[newIndex].getAttribute('aria-controls'));
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
